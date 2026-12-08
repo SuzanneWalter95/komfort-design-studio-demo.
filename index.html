@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komfort Interactive Design Studio</title>
+
+<style>
+body{
+font-family:Segoe UI,sans-serif;
+margin:0;
+background:#f5f5f5;
+color:#222;
+}
+
+.hero{
+background:#000;
+color:#fff;
+padding:80px 30px;
+text-align:center;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+max-width:800px;
+margin:auto;
+}
+
+.container{
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:30px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.question{
+display:none;
+}
+
+.question.active{
+display:block;
+}
+
+.option{
+border:1px solid #ddd;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+cursor:pointer;
+}
+
+.option:hover{
+border-color:#D5A300;
+background:#FFFDF5;
+}
+
+.option.selected{
+border:2px solid #D5A300;
+background:#FFFDF5;
+}
+
+.button{
+background:#D5A300;
+border:none;
+padding:14px 24px;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+}
+
+.result-card{
+border:1px solid #ddd;
+border-radius:10px;
+padding:20px;
+margin-bottom:20px;
+}
+
+.best-match{
+border:2px solid #D5A300;
+background:#FFFDF5;
+}
+
+.score{
+float:right;
+color:#D5A300;
+font-weight:bold;
+}
+
+.downloads a{
+display:inline-block;
+margin-right:10px;
+padding:10px 14px;
+background:#eee;
+border-radius:6px;
+text-decoration:none;
+color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>Komfort Interactive Design Studio</h1>
+<p>
+Find the right partitioning solution in under 60 seconds.
+</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<div id="step1" class="question active">
+<h2>What is your primary requirement?</h2>
+
+<div class="option" onclick="choose(this,'requirement','acoustic')">
+Acoustic Privacy
+</div>
+
+<div class="option" onclick="choose(this,'requirement','fire')">
+Fire Performance
+</div>
+
+<div class="option" onclick="choose(this,'requirement','design')">
+Minimal Frameless Design
+</div>
+
+<button class="button" onclick="nextStep(2)">
+Continue
+</button>
+</div>
+
+<div id="step2" class="question">
+<h2>Required Performance?</h2>
+
+<div class="option" onclick="choose(this,'performance','40')">
+Up to 40dB
+</div>
+
+<div class="option" onclick="choose(this,'performance','47')">
+41-47dB
+</div>
+
+<div class="option" onclick="choose(this,'performance','53')">
+48-53dB
+</div>
+
+<div class="option" onclick="choose(this,'performance','120')">
+EI Fire Rated
+</div>
+
+<button class="button" onclick="showResults()">
+View Recommendations
+</button>
+</div>
+
+<div id="results" style="display:none;">
+
+<h2>Your Recommended Systems</h2>
+
+<div id="recommendations"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const answers={};
+
+function choose(element,key,value){
+
+answers[key]=value;
+
+element.parentElement
+.querySelectorAll('.option')
+.forEach(o=>o.classList.remove('selected'));
+
+element.classList.add('selected');
+}
+
+function nextStep(step){
+
+document
+.querySelectorAll('.question')
+.forEach(q=>q.classList.remove('active'));
+
+document
+.getElementById('step'+step)
+.classList.add('active');
+}
+
+function showResults(){
+
+document
+.querySelectorAll('.question')
+.forEach(q=>q.style.display='none');
+
+document
+.getElementById('results')
+.style.display='block';
+
+let html='';
+
+if(answers.performance==='120'){
+
+html += createCard(
+'Defence EI',
+'97%',
+true,
+'EI30-EI120 fire performance with up to 52dB acoustics.'
+);
+
+html += createCard(
+'Defence E',
+'90%',
+false,
+'Integrity-only fire screen solution.'
+);
+
+}
+
+else if(answers.performance==='53'){
+
+html += createCard(
+'Polar 100',
+'96%',
+true,
+'Premium acoustic system up to 53dB.'
+);
+
+html += createCard(
+'Polar 54',
+'90%',
+false,
+'High-performance double glazed system.'
+);
+
+html += createCard(
+'Polar 30',
+'72%',
+false,
+'Value-focused alternative.'
+);
+
+}
+
+else if(answers.performance==='47'){
+
+html += createCard(
+'Polar 54',
+'95%',
+true,
+'Outstanding balance of acoustics and aesthetics.'
+);
+
+html += createCard(
+'Polar 100',
+'89%',
+false,
+'Enhanced privacy solution.'
+);
+
+html += createCard(
+'Polar 30',
+'74%',
+false,
+'Budget-conscious alternative.'
+);
+
+}
+
+else{
+
+html += createCard(
+'Polar 30',
+'95%',
+true,
+'Slimline single glazed partition system.'
+);
+
+html += createCard(
+'Polar 54',
+'84%',
+false,
+'Higher acoustic alternative.'
+);
+
+}
+
+document.getElementById('recommendations').innerHTML=html;
+
+}
+
+function createCard(name,score,best,description){
+
+return `
+<div class="result-card ${best?'best-match':''}">
+
+<span class="score">${score} Match</span>
+
+<h3>${best?'⭐ ':''}${name}</h3>
+
+<p>${description}</p>
+
+<div class="downloads">
+
+<a href="https://source.thenbs.com/en/gb/manufacturer/komfort-partitioning-ltd/9dH8hkpVB5Bmz69gcNXyDQ/products" target="_blank">
+NBS Specification
+</a>
+
+<a href="https://source.thenbs.com/en/gb/manufacturer/komfort-partitioning-ltd/9dH8hkpVB5Bmz69gcNXyDQ/products" target="_blank">
+BIM Objects
+</a>
+
+</div>
+
+</div>
+`;
+}
+
+</script>
+
+</body>
+</html>
